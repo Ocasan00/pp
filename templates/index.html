@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis del Crecimiento Poblacional del Estado de Puebla</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- MathJax -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar glass">
+        <div class="logo">PueblaData</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#story">Storytelling</a></li>
+            <li><a href="#map-section">Mapa</a></li>
+            <li><a href="#model">Modelo Matemático</a></li>
+            <li><a href="#simulator">Simulador</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content glass-panel">
+            <h1>Análisis del Crecimiento Poblacional del Estado de Puebla</h1>
+            <p class="subtitle">Explorando el pasado, entendiendo el presente y proyectando el futuro a través de modelos matemáticos.</p>
+            
+            <div class="kpi-container">
+                <div class="kpi">
+                    <span class="kpi-title">Población (2020)</span>
+                    <span class="kpi-value" id="kpi-current">6,583,278</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-title">Tasa de Crecimiento</span>
+                    <span class="kpi-value">~1.3%</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-title">Proyección (2030)</span>
+                    <span class="kpi-value" id="kpi-pred">Calculando...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Storytelling Section -->
+    <section id="story" class="storytelling">
+        <h2 class="section-title">El Viaje Demográfico de Puebla</h2>
+        
+        <div class="story-chapter" id="chap1">
+            <div class="story-text">
+                <h3>Capítulo 1: ¿Cómo ha crecido Puebla?</h3>
+                <p>A lo largo de las décadas, Puebla ha experimentado un crecimiento constante. Desde ser un estado principalmente rural hasta convertirse en un hub industrial y educativo, su población ha reflejado este dinamismo.</p>
+            </div>
+            <div class="story-visual">
+                <canvas id="historicalChart"></canvas>
+            </div>
+        </div>
+
+        <div class="story-chapter reverse" id="chap2">
+            <div class="story-text">
+                <h3>Capítulo 2: ¿Qué patrón matemático sigue?</h3>
+                <p>El crecimiento de las poblaciones, cuando no hay restricciones significativas de recursos, tiende a seguir un modelo exponencial. Esto significa que la tasa de aumento es proporcional a la población actual.</p>
+                <div class="math-display glass">
+                    \[ P(t) = P_0 \cdot e^{rt} \]
+                </div>
+            </div>
+            <div class="story-visual">
+                <canvas id="exponentialChart"></canvas>
+            </div>
+        </div>
+
+        <div class="story-chapter" id="chap3">
+            <div class="story-text">
+                <h3>Capítulo 3: ¿Qué sucederá en el futuro?</h3>
+                <p>Utilizando nuestro modelo matemático ajustado con datos del INEGI, podemos proyectar cómo se verá el estado en la próxima década. Esta información es crucial para la planificación urbana, recursos hídricos y servicios.</p>
+            </div>
+            <div class="story-visual">
+                <canvas id="predictionChart"></canvas>
+            </div>
+        </div>
+
+        <div class="story-chapter reverse" id="chap4">
+            <div class="story-text">
+                <h3>Capítulo 4: Impacto social</h3>
+                <p>Más allá de los números, el crecimiento significa más familias, más viviendas, más escuelas necesarias. Cada incremento porcentual representa miles de historias nuevas en la entidad.</p>
+            </div>
+            <div class="story-visual social-impact">
+                <div class="people-icons" id="people-container">
+                    <!-- Icons will be injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section id="map-section" class="map-section">
+        <h2 class="section-title">Distribución Poblacional</h2>
+        <div class="map-container glass">
+            <div id="map"></div>
+            <div class="map-overlay">
+                <h4>Puebla de Zaragoza</h4>
+                <p>Epicentro del crecimiento poblacional del estado.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mathematical Model & Equations -->
+    <section id="model" class="model-section">
+        <h2 class="section-title">El Fundamento Matemático</h2>
+        
+        <div class="model-grid">
+            <div class="model-card glass">
+                <h3>El Modelo Utilizado</h3>
+                <div class="math-display">
+                    \[ P(t) = P_0 \cdot e^{rt} \]
+                </div>
+                <p>Este es el modelo de crecimiento exponencial continuo, ideal para poblaciones grandes sobre períodos cortos a medianos.</p>
+                <div class="variables">
+                    <ul>
+                        <li><strong>\( P(t) \)</strong>: Población futura en el tiempo t</li>
+                        <li><strong>\( P_0 \)</strong>: Población inicial (en t=0)</li>
+                        <li><strong>\( r \)</strong>: Tasa de crecimiento intrínseca</li>
+                        <li><strong>\( t \)</strong>: Tiempo transcurrido (años)</li>
+                        <li><strong>\( e \)</strong>: Número de Euler (\(\approx 2.71828\))</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="model-card glass">
+                <h3>Supuestos y Limitaciones</h3>
+                <ul class="pros-cons">
+                    <li class="pro"><strong>Ventaja:</strong> Fácil de calcular y excelente para estimaciones a corto plazo.</li>
+                    <li class="pro"><strong>Ventaja:</strong> Modela fielmente dinámicas donde los recursos parecen ilimitados temporalmente.</li>
+                    <li class="con"><strong>Limitación:</strong> No considera la capacidad de carga del entorno (recursos limitados).</li>
+                    <li class="con"><strong>Limitación:</strong> Asume una tasa de crecimiento constante, lo cual raramente ocurre a largo plazo.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="solution-step-by-step glass mt-4">
+            <h3>Solución Paso a Paso</h3>
+            <p>Supongamos que queremos calcular la población dentro de 10 años, partiendo del 2020.</p>
+            <ol>
+                <li><strong>Datos iniciales:</strong> \( P_0 = 6,583,278 \), \( r = 0.013 \), \( t = 10 \).</li>
+                <li><strong>Sustitución en la fórmula:</strong>
+                    \[ P(10) = 6,583,278 \cdot e^{(0.013 \cdot 10)} \]
+                </li>
+                <li><strong>Desarrollo algebraico:</strong>
+                    \[ P(10) = 6,583,278 \cdot e^{0.13} \]
+                    \[ P(10) \approx 6,583,278 \cdot 1.1388 \]
+                </li>
+                <li><strong>Resultado:</strong>
+                    \[ P(10) \approx 7,497,222 \]
+                </li>
+                <li><strong>Interpretación:</strong> Se espera que en 2030, la población alcance aproximadamente 7.49 millones de habitantes.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Simulator Section -->
+    <section id="simulator" class="simulator-section">
+        <h2 class="section-title">Simulador de Proyecciones</h2>
+        <div class="simulator-container glass">
+            <div class="controls">
+                <form id="sim-form">
+                    <div class="form-group">
+                        <label for="p0">Población Inicial (\( P_0 \))</label>
+                        <input type="number" id="p0" value="6583278" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="r">Tasa de Crecimiento (\( r \))</label>
+                        <input type="number" step="0.001" id="r" value="0.013" required>
+                        <small>Ej: 0.013 para 1.3%</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="t">Años a proyectar (\( t \))</label>
+                        <input type="number" id="t" value="10" required min="1" max="50">
+                    </div>
+                    <button type="submit" class="btn-primary">Calcular Proyección</button>
+                </form>
+            </div>
+            <div class="sim-results">
+                <h3>Resultado de la Simulación</h3>
+                <div class="result-display" id="sim-result-value">
+                    --
+                </div>
+                <canvas id="simChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Proyecto Universitario | Crecimiento Poblacional de Puebla</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
